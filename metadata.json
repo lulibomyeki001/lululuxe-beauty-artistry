@@ -1,0 +1,6 @@
+{
+  "name": "Lululuxe Beauty Artistry",
+  "description": "An elegant, high-end bridal hair and makeup artistry salon offering on-site luxury beauty styling, expert consultations, and personalized wedding packages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
