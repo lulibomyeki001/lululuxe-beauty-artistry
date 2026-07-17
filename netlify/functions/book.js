@@ -103,16 +103,29 @@ Phone: ${phone}`
 
     const invoiceId = invoiceData.invoice.invoice_id;
 
-    // 4️⃣ Send invoice
-    await fetch(
-      `https://www.zohoapis.${region}/invoice/v3/invoices/${invoiceId}/status/sent?organization_id=${orgId}`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Zoho-oauthtoken ${accessToken}`
-        }
-      }
-    );
+    // 4️⃣ Email invoice to customer
+const emailRes = await fetch(
+  `https://www.zohoapis.${region}/invoice/v3/invoices/${invoiceId}/email?organization_id=${orgId}`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Zoho-oauthtoken ${accessToken}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      to_mail_ids: [email]
+    })
+  }
+);
+
+const emailData = await emailRes.json();
+
+if (emailData.code !== 0) {
+  return {
+    statusCode: 500,
+    body: JSON.stringify({ error: "Invoice email failed", details: emailData })
+  };
+}
 
     return {
       statusCode: 200,
